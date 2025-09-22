@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YOLOv8 Object Detection</title>
+</head>
+<body>
+    <h1>Upload Image or Video</h1>
+    <form method="post" enctype="multipart/form-data">
+        <div>
+            <label for="media">Select Media:</label><br>
+            <input type="file" name="media" accept="image/*,video/*" required>
+        </div>
+        <br>
+        <div>
+            <label for="classes">Select Classes to Detect:</label><br>
+            <select name="classes" id="classes" multiple size="7">
+                {% for class in classes %}
+                <option value="{{ class }}" selected>{{ class }}</option>
+                {% endfor %}
+            </select>
+            <br>
+            <button type="button" onclick="selectAll()">Select All</button>
+            <button type="button" onclick="deselectAll()">Deselect All</button>
+        </div>
+        <br>
+        <input type="submit" value="Detect">
+    </form>
+
+    <script>
+        function selectAll() {
+            var select = document.getElementById("classes");
+            for (var i = 0; i < select.options.length; i++) {
+                select.options[i].selected = true;
+            }
+        }
+
+        function deselectAll() {
+            var select = document.getElementById("classes");
+            for (var i = 0; i < select.options.length; i++) {
+                select.options[i].selected = false;
+            }
+        }
+    </script>
+</body>
+</html>
